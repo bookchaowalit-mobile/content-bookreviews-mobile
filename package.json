@@ -65,9 +65,18 @@
     },
     "@expo/plist@0.2.2": {
       "@xmldom/xmldom": "0.8.15"
+    },
+    "@expo/bunyan@4.0.1": {
+      "uuid": "14.0.0"
+    },
+    "@expo/rudder-sdk-node@1.1.1": {
+      "uuid": "14.0.0"
+    },
+    "xcode@3.0.1": {
+      "uuid": "14.0.0"
     }
   },
   "engines": {
-    "node": "20 || >=22"
+    "node": "^20.19.0 || >=22.12.0"
   }
 }
