@@ -6,12 +6,3 @@
 
 # tar 6.2.1: dev-only via @expo/cli 0.22 / cacache extracting Expo-published archives; never shipped.
 # Fix is tar 7.x (different API) which @expo/cli on SDK 52 does not accept; needs SDK 53+.
-
-# image-size 1.2.1: build-time only via metro reading this repo's own image assets; 2.0.3 changes the
-# export metro requires and breaks bundling.
-CVE-2025-71329 exp:2027-01-23
-CVE-2025-71330 exp:2027-01-23
-
-# decode-uri-component 0.2.2 (GHSA-qr28-fpjm-wq7f), reviewed 2026-11-27: fixed only in ESM-only 0.5.1;
-# query-string 7 (expo-router 5.1) needs the CJS 0.2.x. On-device deep-link parsing only; no server.
-CVE-2026-118664 exp:2027-01-22

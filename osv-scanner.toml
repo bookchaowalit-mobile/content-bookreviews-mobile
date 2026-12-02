@@ -2,29 +2,7 @@
 # Reviewed 2026-10-23 when the repo moved to platform-ci-workflows v1.1.1 (ci-node + security).
 # Fixed instead of ignored: dropped vitest (all tests run in Jest now), which removed the vitest,
 # @vitest/mocker, vite and tinypool advisories; a lockfile-only `npm update` cleared compression,
-# shell-quote and source-map-js. Everything below except decode-uri-component is Expo SDK 52 CLI /
-# build tooling that is not shipped in the app bundle. All of it needs the Expo SDK 53+ upgrade
-# (docs/UPGRADE-PLAN.md P2). Re-check on that upgrade or at expiry.
-
-# @xmldom/xmldom 0.7.13 via @expo/cli -> @expo/plist 0.2.2 (Expo SDK 52 CLI). Parses this repo's own
-# Info.plist / config during `expo prebuild` / `expo run:ios`; not in the app bundle, and CI never runs
-# prebuild. Fixed only in 0.8.x, which @expo/plist 0.2 does not accept; SDK 53 moves to @expo/plist 0.3.
-# tar 6.2.1 via @expo/cli 0.22 (and its cacache 18). Extracts Expo templates / caches during CLI
-# commands such as `expo prebuild`; never shipped in the app. Fixed only in tar 7.x (different API);
-# @expo/cli on SDK 52 pins tar 6. Clears with the Expo SDK 53+ upgrade.
-# uuid 7.0.3 (xcode, expo prebuild iOS project editing) and 8.3.2 (@expo/rudder-sdk-node telemetry in
-# the CLI). Both only call v4 without a caller buffer. Fixed only in uuid 11+.
-# image-size 1.2.1: build-time only, metro reads this repo's own committed image assets; 2.x changes
-# the export shape metro requires.
-[[IgnoredVulns]]
-id = "GHSA-5p2g-fcmc-qvqq"
-ignoreUntil = 2027-01-23
-reason = "image-size DoS on crafted images; build-time only via metro on our own assets; 2.0.3 breaks metro on SDK 52."
-
-[[IgnoredVulns]]
-id = "GHSA-w3rx-r6r6-pgpr"
-ignoreUntil = 2027-01-23
-reason = "image-size DoS on crafted images; build-time only via metro on our own assets; 2.0.3 breaks metro on SDK 52."
+# shell-quote and source-map-js. Re-check recorded exceptions on SDK upgrades.
 
 # No fixed release exists for these three.
 [[IgnoredVulns]]
@@ -38,11 +16,6 @@ ignoreUntil = 2027-01-23
 reason = "node-forge RSA PKCS#1 v1.5 signature check; no fixed release; only in @expo/cli code-signing for dev/EAS updates, which this repo does not use."
 
 # Fixed only in an incompatible major.
-[[IgnoredVulns]]
-id = "GHSA-vcc3-ghjq-m6fr"
-ignoreUntil = 2027-01-23
-reason = "decode-uri-component DoS; via query-string 7 in @react-navigation/core 7 (expo-router 4); fixed only in ESM-only 0.5.0 that query-string 7 cannot load. Worst case a malformed deep link stalls this local app instance; no server."
-
 # Reviewed 2026-11-27 (v1.6.6 bump). Fixed only in new majors that Expo SDK 53 tooling does not accept.
 
 [[IgnoredVulns]]
@@ -54,8 +27,3 @@ reason = "glob AbortSignal walk keeps running after abort; fixed only in glob 14
 id = "GHSA-g3hv-75wg-m249"
 ignoreUntil = 2027-01-22
 reason = "minimatch globparts amplification DoS; fixed only in minimatch 11; dev/build tooling (expo cli, metro, typescript-eslint) matches our own fixed patterns, never user input."
-
-[[IgnoredVulns]]
-id = "GHSA-qr28-fpjm-wq7f"
-ignoreUntil = 2027-01-22
-reason = "decode-uri-component quadratic DoS; fixed only in ESM-only 0.5.1, but query-string 7 (required by expo-router 5.1) needs the CJS 0.2.x. Worst case a malformed deep link stalls this local app instance; no server."
