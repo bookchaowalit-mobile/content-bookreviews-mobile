@@ -44,7 +44,8 @@
   "overrides": {
     "postcss": "^8.5.28",
     "@expo/cli@0.22.28": {
-      "glob": "14.0.7"
+      "glob": "14.0.7",
+      "tar": "7.5.21"
     },
     "@expo/config@10.0.11": {
       "glob": "14.0.7"
@@ -56,10 +57,14 @@
       "glob": "14.0.7"
     },
     "cacache@18.0.4": {
-      "glob": "14.0.7"
+      "glob": "14.0.7",
+      "tar": "7.5.21"
     },
     "sucrase@3.35.0": {
       "glob": "14.0.7"
+    },
+    "@expo/plist@0.2.2": {
+      "@xmldom/xmldom": "0.8.15"
     }
   },
   "engines": {
