@@ -37,3 +37,19 @@ CVE-2025-71330 exp:2027-01-23
 # decode-uri-component 0.2.2 (GHSA-qr28-fpjm-wq7f), reviewed 2026-11-27: fixed only in ESM-only 0.5.1;
 # query-string 7 (expo-router 5.1) needs the CJS 0.2.x. On-device deep-link parsing only; no server.
 CVE-2026-118664 exp:2027-01-22
+
+# tar 6.2.1 (@expo/cli 0.22, cacache 18), reviewed 2026-12-11: these fixes exist only in tar 8, whose
+# extract(opts, fileList) no longer returns a stream and so breaks @expo/cli template unpacking. Dev-only; see osv-scanner.toml.
+CVE-2026-140118 exp:2027-01-22
+CVE-2026-140119 exp:2027-01-22
+CVE-2026-140229 exp:2027-01-22
+CVE-2026-140230 exp:2027-01-22
+CVE-2026-140231 exp:2027-01-22
+CVE-2026-140234 exp:2027-01-22
+CVE-2026-140236 exp:2027-01-22
+CVE-2026-140238 exp:2027-01-22
+CVE-2026-140239 exp:2027-01-22
+CVE-2026-140240 exp:2027-01-22
+CVE-2026-140244 exp:2027-01-22
+CVE-2026-140246 exp:2027-01-22
+CVE-2026-140247 exp:2027-01-22
