@@ -179,3 +179,8 @@ reason = "node-tar 6.2.1, required by @expo/cli 0.22 (SDK 52) and cacache 18 as 
 id = "GHSA-xm6h-2993-3ch9"
 ignoreUntil = 2027-01-22
 reason = "node-tar 6.2.1, required by @expo/cli 0.22 (SDK 52) and cacache 18 as ^6; this fix exists only in tar 8, a rewrite whose extract(opts, fileList) no longer returns a stream, which @expo/cli uses to unpack templates. Dev-only: unpacks npm template tarballs and Expo build downloads, not user input. Re-check on the next Expo SDK upgrade."
+
+[[IgnoredVulns]]
+id = "GHSA-wp8c-jm64-5g84"
+ignoreUntil = 2027-01-22
+reason = "parse5 7 crash on two consecutive low surrogates; fixed only in parse5 8, which jsdom 20 (jest-expo 52) does not support; dev-only, it parses the HTML of our own tests."

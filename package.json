@@ -45,6 +45,9 @@
   },
   "overrides": {
     "postcss": "^8.5.28",
+    "expo-router": {
+      "semver": "^7.8.6"
+    },
     "@expo/cli@0.22.28": {
       "glob": "14.0.7"
     },
