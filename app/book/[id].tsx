@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { View, Text, StyleSheet, TouchableOpacity, Alert, ScrollView, TextInput } from 'react-native';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useBooks } from '../../lib/BookContext';
@@ -19,7 +19,12 @@ export default function BookDetailScreen() {
   const book = books.find(b => b.id === id);
   const savedNotes = book?.notes ?? '';
   const [notes, setNotes] = useState(savedNotes);
-  useEffect(() => setNotes(savedNotes), [savedNotes]);
+  // Reset the draft when the saved notes change (first load, or after a save).
+  const [syncedNotes, setSyncedNotes] = useState(savedNotes);
+  if (syncedNotes !== savedNotes) {
+    setSyncedNotes(savedNotes);
+    setNotes(savedNotes);
+  }
   const notesDirty = normalizeNotes(notes) !== savedNotes;
 
   if (!book) return <View style={styles.center}><Text style={styles.text}>Book not found</Text></View>;

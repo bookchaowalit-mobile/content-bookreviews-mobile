@@ -22,8 +22,7 @@
   ±10/+50 buttons.
 
 ### P2
-- Upgrade Expo SDK 52 -> 53+ (clears remaining `npm audit` findings in Expo
-  build tooling) and move to ESLint 9 flat config.
+- Move to ESLint 9 flat config.
 - Real light theme (`userInterfaceStyle: automatic` but colors are dark-only).
 
 ## Done in this pass
@@ -71,3 +70,15 @@ Score: 7.5/10 (was 7/10) — edge-case hunt in `lib/books.ts` / `lib/storage.ts`
   react-navigation) are each listed with a
   reason and expiry in `osv-scanner.toml` / `.trivyignore`. The SDK 53+ upgrade (P2) clears them.
 - Added `PRODUCT.md`. Found: the profile screen lists "Set reading goals", which does not exist (P1).
+
+## Done in this pass (pass 5, 2026-12-31)
+
+- Expo SDK 52 -> 58 (React Native 0.88, React 19.3, TypeScript 6, Jest 30). `newArchEnabled` is gone
+  from `app.json`: SDK 58 no longer accepts the field.
+- Removed every `osv-scanner.toml` / `.trivyignore` exception and the SDK 52 `overrides`. New
+  `overrides` move `glob`, `minimatch` and `parse5` in Jest/Expo tooling to fixed releases; drop each
+  one when upstream asks for a fixed version itself. `npm audit`: 0 findings.
+- `metro` and `expo-router` are no longer patched on install (`postinstall` removed).
+- Book detail: the notes draft now resets during render instead of in an effect (new lint rule), with tests.
+- Verified: `npm ci`, lint, typecheck, Jest, `expo-doctor`, Android `expo export` and `expo prebuild`.
+  No native build was compiled or run on a device.
