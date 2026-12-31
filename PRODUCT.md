@@ -1,6 +1,6 @@
 # BookEverything (content-bookreviews-mobile) — Product
 
-Status: active personal app, Expo SDK 52 / Expo Router, TypeScript strict.
+Status: active personal app, Expo SDK 58 / Expo Router, TypeScript strict.
 This repo is its own app, not one of the Expo template copies.
 
 ## What it is
@@ -46,10 +46,10 @@ log without an account or a server.
   `lib/notes.test.ts` cover the pure logic; `__tests__/storage.test.ts`
   covers storage writes and refusal to overwrite unreadable data;
   `__tests__/library.test.tsx` renders the real Library screen with its
-  provider.
+  provider; `__tests__/book-detail.test.tsx` covers the notes editor.
+  Acceptance criteria are in `specs/001-baseline/spec.md`.
 - CI: `.github/workflows/ci.yml` (shared `platform-ci-workflows` v1.1.1):
   `npm ci`, lint, typecheck, Jest with a line-coverage gate, Android JS
   bundle export, and security scans.
-- Known risk: dependency advisories inside Expo SDK 52 build tooling need
-  the SDK 53+ upgrade; see `osv-scanner.toml`, `.trivyignore` and
-  `docs/UPGRADE-PLAN.md`.
+- Dependency advisories: no scanner exceptions since the SDK 58 upgrade
+  (2026-12-31); see `docs/UPGRADE-PLAN.md`.

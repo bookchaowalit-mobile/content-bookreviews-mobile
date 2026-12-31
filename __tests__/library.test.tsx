@@ -31,16 +31,20 @@ function renderLibrary() {
 }
 
 it('loads the empty library and opens the add-book route', async () => {
-  renderLibrary();
+  // `render` waits for pending work, so hold the first read to see the loading state.
+  let finishRead!: (stored: string | null) => void;
+  jest.mocked(AsyncStorage.getItem).mockReturnValueOnce(new Promise(resolve => { finishRead = resolve; }));
+  await renderLibrary();
   expect(screen.getByText('Loading...')).toBeTruthy();
+  finishRead(null);
   expect(await screen.findByText(/No books yet/)).toBeTruthy();
-  fireEvent.press(screen.getByLabelText('Add book'));
+  await fireEvent.press(screen.getByLabelText('Add book'));
   expect(mockPush).toHaveBeenCalledWith('/add');
 });
 
 it('renders persisted books, counts and reading progress', async () => {
   await saveBooks([dune, foundation]);
-  renderLibrary();
+  await renderLibrary();
   expect(await screen.findByText('Dune')).toBeTruthy();
   expect(screen.getByText('Foundation')).toBeTruthy();
   expect(screen.getByText('25%')).toBeTruthy();
@@ -51,24 +55,24 @@ it('renders persisted books, counts and reading progress', async () => {
 
 it('combines status filtering with title/author search and resets the filter', async () => {
   await saveBooks([dune, foundation]);
-  renderLibrary();
+  await renderLibrary();
   await screen.findByText('Dune');
-  fireEvent.press(screen.getByLabelText('Show Done: 1'));
+  await fireEvent.press(screen.getByLabelText('Show Done: 1'));
   expect(screen.queryByText('Dune')).toBeNull();
   expect(screen.getByText('Foundation')).toBeTruthy();
-  fireEvent.changeText(screen.getByLabelText('Search books'), 'HERBERT');
+  await fireEvent.changeText(screen.getByLabelText('Search books'), 'HERBERT');
   expect(screen.getByText('No books match this filter.')).toBeTruthy();
-  fireEvent.press(screen.getByLabelText('Show All: 2'));
+  await fireEvent.press(screen.getByLabelText('Show All: 2'));
   expect(screen.getByText('Dune')).toBeTruthy();
   expect(screen.queryByText('Foundation')).toBeNull();
-  fireEvent.changeText(screen.getByLabelText('Search books'), 'Foundation');
+  await fireEvent.changeText(screen.getByLabelText('Search books'), 'Foundation');
   expect(screen.getByText('Foundation')).toBeTruthy();
   expect(screen.queryByText('Dune')).toBeNull();
 });
 
 it('opens the selected persisted book', async () => {
   await saveBooks([dune]);
-  renderLibrary();
-  fireEvent.press(await screen.findByText('Dune'));
+  await renderLibrary();
+  await fireEvent.press(await screen.findByText('Dune'));
   expect(mockPush).toHaveBeenCalledWith('/book/dune');
 });
