@@ -69,7 +69,7 @@
     "jsdom": {
       "parse5": "^8.1.1"
     },
-    "test-exclude": {
+    "test-exclude@^7": {
       "glob": "^15.0.20",
       "minimatch": "^11.0.31"
     }
