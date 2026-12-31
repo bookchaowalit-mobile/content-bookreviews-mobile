@@ -35,7 +35,7 @@ export default function AddBookScreen() {
       <Text style={styles.label}>Status</Text>
       <View style={styles.statusRow}>
         {STATUSES.map(s => (
-          <TouchableOpacity key={s} style={[styles.statusBtn, status === s && styles.statusBtnActive]} onPress={() => setStatus(s)} accessibilityRole="radio" accessibilityState={{ selected: status === s }}>
+          <TouchableOpacity key={s} style={[styles.statusBtn, status === s && styles.statusBtnActive]} onPress={() => setStatus(s)} accessibilityRole="radio" aria-checked={status === s}>
             <Text style={[styles.statusBtnText, status === s && styles.statusBtnTextActive]}>{s}</Text>
           </TouchableOpacity>
         ))}

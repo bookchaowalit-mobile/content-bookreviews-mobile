@@ -57,7 +57,7 @@ export default function BookDetailScreen() {
       <Text style={styles.author}>by {book.author}</Text>
       <View style={styles.statusRow} accessibilityRole="radiogroup">
         {STATUSES.map(s => (
-          <TouchableOpacity key={s} style={[styles.statusBtn, book.status === s && styles.statusBtnActive]} onPress={() => setStatus(s)} accessibilityRole="radio" accessibilityState={{ selected: book.status === s }}>
+          <TouchableOpacity key={s} style={[styles.statusBtn, book.status === s && styles.statusBtnActive]} onPress={() => setStatus(s)} accessibilityRole="radio" aria-checked={book.status === s}>
             <Text style={[styles.statusBtnText, book.status === s && styles.statusBtnTextActive]}>{s}</Text>
           </TouchableOpacity>
         ))}
